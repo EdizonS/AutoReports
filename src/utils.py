@@ -2,7 +2,10 @@ import os
 # Diccionario de mapeo de reportes.
 REPORT_MAP = {
     "1": {"name": "Enrolados", "file": "Enrolados.sql"},
-    "2": {"name": "Biometricos", "file": "Biometricos.sql"}
+    "2": {"name": "Biometricos", "file": "Biometricos.sql"},
+    "3": {"name": "Ope-soporte-justificacion", "file": "Op_HE_Doc.sql"},
+    "4": {"name": "FuncionariosActivos", "file": "FuncionariosActiv.sql"},
+    "5": {"name": "OperadoresFuncionarios", "file": "OperadoresYFunc.sql"}
 }
 
 # Función para listar el diccionario de mapeo de reportes.
