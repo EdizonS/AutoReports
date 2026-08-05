@@ -51,7 +51,7 @@ def fetch_data_from_db(config_server, sql_query: str): # <--- 1. La query ahora 
         # Pandas ejecuta el query y devuelve un DataFrame automáticamente.
         df = pd.read_sql(sql_query, engine)
         
-        print(f"Extracción exitosa. Filas obtenidas: {len(df)}")
+        print(f"Extracción exitosa. Filas obtenidas {config_server.get('name')}: {len(df)}")
         return df
         
     except SQLAlchemyError as e:
