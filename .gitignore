@@ -1,6 +1,9 @@
 # Credenciales y archivos de configuración
 config/database.json
 queries/
+!queries/
+queries/*
+!queries/Biometricos_SQLServer.sql
 Reportes/
 .env
 src/OperadoresBloqueos.py

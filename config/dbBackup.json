@@ -1,0 +1,93 @@
+[
+  {
+    "name":"Admin",
+    "host": "10.0.3.8",
+    "port": 7584,
+    "password": "PassAdmin",
+    "database": "dibankaadmin"
+  },
+  {
+    "name":"CASUR",
+    "host": "10.0.3.4",
+    "port": 7584,
+    "password": "PassCasur",
+    "database": "dibanka"
+  },
+  {
+    "name":"FPS",
+    "host": "10.0.3.11",
+    "port": 7584,
+    "password": "PassFPS",
+    "database": "dibanka"
+  },
+  {
+    "name":"EDUCAME",
+    "host": "10.0.3.12",
+    "port": 7584,
+    "password": "PassEducame",
+    "database": "dibanka"
+  },
+  {
+    "name":"UAEPC",
+    "host": "10.0.3.7",
+    "port": 7584,
+    "password": "PassUAEPC",
+    "database": "dibanka"
+  },
+  {
+    "name":"CESAR",
+    "host": "10.0.3.13",
+    "port": 7584,
+    "password": "PassCesar",
+    "database": "dibanka"
+  },
+  {
+    "name":"SUCRE",
+    "host": "10.0.3.14",
+    "port": 7584,
+    "password": "PassSucre",
+    "database": "dibanka"
+  },
+  {
+    "name":"SANTA MARTA",
+    "host": "10.0.3.15",
+    "port": 7584,
+    "password": "PassSantaMarta",
+    "database": "dibanka"
+  },
+  {
+    "name":"GIRON",
+    "host": "10.0.3.16",
+    "port": 7584,
+    "password": "PassGiron",
+    "database": "dibanka"
+  },
+  {
+    "name":"GIRARDOT",
+    "host": "10.0.3.17",
+    "port": 7584,
+    "password": "PassGirardot",
+    "database": "dibanka"
+  },
+  {
+    "name":"NORTE SANTANDER",
+    "host": "10.0.3.19",
+    "port": 7584,
+    "password": "PassNorteSantander",
+    "database": "dibanka"
+  },
+  {
+    "name":"SEDUCA",
+    "host": "10.0.3.18",
+    "port": 7584,
+    "password": "PassSeduca",
+    "database": "dibanka"
+  },
+  {
+    "name":"SINCELEJO",
+    "host": "10.0.3.22",
+    "port": 7584,
+    "password": "PassSincelejo",
+    "database": "dibanka"
+  }  
+]

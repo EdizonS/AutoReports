@@ -3,7 +3,12 @@ import json
 from tqdm import tqdm
 from .db_connection import fetch_data_from_db
 from .exporter import exportarExcel
-from .utils import get_report_map, load_sql_query # Importamos las funciones utilitarias
+from .utils import (
+    get_database_type,
+    get_report_map,
+    get_supported_database_types,
+    load_sql_query,
+)
 
 # Función para selección del reporte:
 def get_user_report_selection():
@@ -27,16 +32,25 @@ def get_user_report_selection():
             print("ID de reporte inválido. Intente de nuevo.")
 
 # Funcion para seleccionar n pagadurias
-def get_user_server_selection(servers_config):
+def get_user_server_selection(servers_config, report_id):
     """
     Muestra las pagadurias disponibles y solicita al usuario seleccionar por ID.
     Valida que al menos se seleccione un ID.
     """
-    available_servers = {i + 1: config for i, config in enumerate(servers_config)}
+    supported_types = get_supported_database_types(report_id)
+    report_servers = [
+        config for config in servers_config
+        if get_database_type(config) in supported_types
+    ]
+    available_servers = {i + 1: config for i, config in enumerate(report_servers)}
 
     print("===========================================")
     print(" PAGADURIAS DISPONIBLES PARA EL REPORTE: ")
     print("===========================================")
+
+    if not available_servers:
+        print("No hay servidores configurados con una consulta disponible para este reporte.")
+        return []
     
     # Lista los servidores con su ID (1, 2, 3...)
     for server_id, config in available_servers.items():
@@ -102,10 +116,6 @@ def run_report_generation():
 
     print("--- INICIANDO GENERACIÓN DE REPORTE ---")
     
-    # Carga del query
-    sql_query = load_sql_query(report_id) # Usamos el nuevo load_sql_query
-    if not sql_query: return
-
     # Cargar la configuración de TODOS los servidores
     all_servers_config = load_database_config()
     if not all_servers_config:
@@ -113,7 +123,7 @@ def run_report_generation():
         return
 
     # Obtener la selección del usuario
-    servers_config_to_run = get_user_server_selection(all_servers_config)
+    servers_config_to_run = get_user_server_selection(all_servers_config, report_id)
     
     if not servers_config_to_run:
         print("Proceso cancelado por falta de selección válida.")
@@ -129,6 +139,10 @@ def run_report_generation():
         # Ahora llamamos a set_postfix_str() en la instancia 'load_bar' (objeto de la barra)
         load_bar.set_postfix_str(f"Conectando a {server_name}")
         # Llamamos a la función de conexión:
+        database_type = get_database_type(config)
+        sql_query = load_sql_query(report_id, database_type)
+        if not sql_query:
+            continue
         df = fetch_data_from_db(config, sql_query)
         # Almacenar el resultado 
         if df is not None:
@@ -141,5 +155,9 @@ def run_report_generation():
         return
 
     print("\n Extracción de todos los datos completada.")
+    print("\nRegistros obtenidos por pagaduría:")
+    for server_name, dataframe in report_dataframes.items():
+        print(f"{server_name}: {len(dataframe)}")
+
     # Usamos el nombre del reporte en el archivo de salida
     exportarExcel(report_dataframes, filename=f"{report_name}.xlsx")
