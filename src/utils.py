@@ -9,9 +9,10 @@ REPORT_MAP = {
         "file": "Biometricos.sql",
         "queries": {"sqlserver": "Biometricos_SQLServer.sql"},
     },
-    "3": {"name": "Ope-soporte-justificacion", "file": "Op_HE_Doc.sql"},
-    "4": {"name": "FuncionariosActivos", "file": "FuncionariosActiv.sql"},
-    "5": {"name": "OperadoresFuncionarios", "file": "OperadoresYFunc.sql"}
+    "3": {"name": "MenoresNomina", "file": "Menores.sql"},
+    "4": {"name": "Ope-soporte-justificacion", "file": "Op_HE_Doc.sql"},
+    "5": {"name": "FuncionariosActivos", "file": "FuncionariosActiv.sql"},
+    "6": {"name": "OperadoresFuncionarios", "file": "OperadoresYFunc.sql"}
 }
 
 def get_report_map():
