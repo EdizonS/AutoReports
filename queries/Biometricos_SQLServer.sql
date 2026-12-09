@@ -37,7 +37,7 @@ CROSS APPLY (
 WHERE
     t.Code = 'OL'
     AND sh.OfficialId IS NOT NULL
-    AND o.CreateOn BETWEEN Rango.FechaInicio AND Rango.FechaFin
+     AND o.CreateOn BETWEEN Rango.FechaInicio AND Rango.FechaFin
     -- Solo para festivos se comenta la logica para calcular fechas
-    -- AND o.CreateOn BETWEEN '2026-10-30 08:00:00' AND '2026-11-03 08:00:00'
+    -- AND o.CreateOn BETWEEN '2026-12-07 08:00:00' AND '2026-12-09 08:00:00'
 ORDER BY OperationId;

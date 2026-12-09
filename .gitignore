@@ -1,5 +1,5 @@
 # Credenciales y archivos de configuración
-config/database.json
+config/*
 queries/
 !queries/
 queries/*
