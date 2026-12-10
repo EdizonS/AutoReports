@@ -1,3 +1,15 @@
+DECLARE @Hoy DATETIME = CAST(CAST(GETDATE() AS DATE) AS DATETIME);
+DECLARE @FechaFin DATETIME = DATEADD(HOUR, 8, @Hoy);
+DECLARE @FechaInicio DATETIME =
+    CASE WHEN DATENAME(WEEKDAY, @Hoy) IN ('Monday','lunes')
+         THEN DATEADD(DAY, -3, @FechaFin)
+         ELSE DATEADD(DAY, -1, @FechaFin)
+    END;
+
+-- Solo para festivos: descomentar y ajustar
+-- SET @FechaInicio = '2026-12-09 08:00:00';
+-- SET @FechaFin    = '2026-12-10 08:00:00';
+
 SELECT DISTINCT
     b.DocumentId,
     o.CreateOn,
@@ -11,9 +23,7 @@ SELECT DISTINCT
     o.Id AS OperationId,
     e.Name AS estadoOperacion
 FROM (
-    SELECT
-        AffiliateId,
-        MAX(CreateOn) AS operationDate
+    SELECT AffiliateId, MAX(CreateOn) AS operationDate
     FROM Operations
     GROUP BY AffiliateId
 ) o1
@@ -25,19 +35,8 @@ INNER JOIN StateOperation e ON o.StateOperationId = e.Id
 INNER JOIN TypeOperation t ON o.TypeDiscountId = t.Id
 INNER JOIN Cities c ON b.CityId = c.Id
 INNER JOIN Departments d ON b.DepartmentId = d.Id
-CROSS APPLY (
-    SELECT
-        CASE
-            WHEN DATEPART(WEEKDAY, GETDATE()) = 2
-                THEN DATEADD(DAY, -3, CAST(CAST(GETDATE() AS DATE) AS DATETIME)) + CAST('08:00:00' AS DATETIME)
-            ELSE DATEADD(DAY, -1, CAST(CAST(GETDATE() AS DATE) AS DATETIME)) + CAST('08:00:00' AS DATETIME)
-        END AS FechaInicio,
-        CAST(CAST(GETDATE() AS DATE) AS DATETIME) + CAST('08:00:00' AS DATETIME) AS FechaFin
-) AS Rango
-WHERE
-    t.Code = 'OL'
-    AND sh.OfficialId IS NOT NULL
-     AND o.CreateOn BETWEEN Rango.FechaInicio AND Rango.FechaFin
-    -- Solo para festivos se comenta la logica para calcular fechas
-    -- AND o.CreateOn BETWEEN '2026-12-07 08:00:00' AND '2026-12-09 08:00:00'
-ORDER BY OperationId;
+WHERE t.Code = 'OL'
+  AND sh.OfficialId IS NOT NULL
+  AND o.CreateOn BETWEEN @FechaInicio AND @FechaFin
+ORDER BY OperationId
+OPTION (RECOMPILE);
